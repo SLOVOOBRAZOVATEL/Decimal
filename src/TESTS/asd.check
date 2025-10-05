@@ -1,0 +1,966 @@
+#include <check.h>
+#include "../s21_decimal.h"
+
+void test_add(s21_decimal val_1, s21_decimal val_2, s21_decimal check) {
+  s21_decimal result = {{0}};
+  int val = s21_add(val_1, val_2, &result);
+  ck_assert_int_eq(s21_is_equal(check, result), 1);
+  ck_assert_int_eq(val, 0);
+}
+
+void test_sub(s21_decimal val_1, s21_decimal val_2, s21_decimal check) {
+  s21_decimal result = {{0}};
+  int val = s21_sub(val_1, val_2, &result);
+  ck_assert_int_eq(s21_is_equal(check, result), 1);
+  ck_assert_int_eq(val, 0);
+}
+
+void test_mul(s21_decimal val_1, s21_decimal val_2, s21_decimal check) {
+  s21_decimal result = {{0}};
+  int val = s21_mul(val_1, val_2, &result);
+  ck_assert_int_eq(s21_is_equal(check, result), 1);
+  ck_assert_int_eq(val, 0);
+}
+
+void test_div(s21_decimal val_1, s21_decimal val_2, s21_decimal check) {
+  s21_decimal result = {{0}};
+  int val = s21_div(val_1, val_2, &result);
+  ck_assert_int_eq(s21_is_equal(check, result), 1);
+  ck_assert_int_eq(val, 0);
+}
+
+
+
+#test test_s21_div1
+  int num1 = 100;
+  int num2 = 50;
+  int res_origin = 2;
+  s21_decimal a = {0};
+  s21_decimal b = {0};
+  s21_from_int_to_decimal(num1, &a);
+  s21_from_int_to_decimal(num2, &b);
+  s21_decimal res_dec = {0};
+  int res_int = 0;
+  s21_div(a, b, &res_dec);
+  s21_from_decimal_to_int(res_dec, &res_int);
+  ck_assert_int_eq(res_int, res_origin);
+
+#test test_s21_add_positive_numbers
+    int num1 = 5;
+    int num2 = 10;
+    int res_origin = 15;  // Ожидаемый результат
+    s21_decimal a = {0};
+    s21_decimal b = {0};
+    s21_from_int_to_decimal(num1, &a);
+    s21_from_int_to_decimal(num2, &b);
+    s21_decimal res_dec = {0};
+    
+    s21_add(a, b, &res_dec);
+    int res_int = 0;
+    s21_from_decimal_to_int(res_dec, &res_int);
+    
+    ck_assert_int_eq(res_int, res_origin);
+
+
+#test test_s21_add_negative_numbers
+    int num1 = -5;
+    int num2 = -10;
+    int res_origin = -15;  // Ожидаемый результат
+    s21_decimal a = {0};
+    s21_decimal b = {0};
+    s21_from_int_to_decimal(num1, &a);
+    s21_from_int_to_decimal(num2, &b);
+    s21_decimal res_dec = {0};
+    
+    s21_add(a, b, &res_dec);
+    int res_int = 0;
+    s21_from_decimal_to_int(res_dec, &res_int);
+    
+    ck_assert_int_eq(res_int, res_origin);
+
+
+#test test_s21_add_positive_negative
+    int num1 = 5;
+    int num2 = -10;
+    int res_origin = -5;  // Ожидаемый результат
+    s21_decimal a = {0};
+    s21_decimal b = {0};
+    s21_from_int_to_decimal(num1, &a);
+    s21_from_int_to_decimal(num2, &b);
+    s21_decimal res_dec = {0};
+    
+    s21_add(a, b, &res_dec);
+    int res_int = 0;
+    s21_from_decimal_to_int(res_dec, &res_int);
+    
+    ck_assert_int_eq(res_int, res_origin);
+
+
+#test test_s21_add_negative_positive
+    int num1 = -5;
+    int num2 = 10;
+    int res_origin = 5;  // Ожидаемый результат
+    s21_decimal a = {0};
+    s21_decimal b = {0};
+    s21_from_int_to_decimal(num1, &a);
+    s21_from_int_to_decimal(num2, &b);
+    s21_decimal res_dec = {0};
+    
+    s21_add(a, b, &res_dec);
+    int res_int = 0;
+    s21_from_decimal_to_int(res_dec, &res_int);
+    
+    ck_assert_int_eq(res_int, res_origin);
+
+
+#test test_s21_add_zero
+    int num1 = 0;
+    int num2 = 0;
+    int res_origin = 0;  // Ожидаемый результат
+    s21_decimal a = {0};
+    s21_decimal b = {0};
+    s21_from_int_to_decimal(num1, &a);
+    s21_from_int_to_decimal(num2, &b);
+    s21_decimal res_dec = {0};
+    
+    s21_add(a, b, &res_dec);
+    int res_int = 0;
+    s21_from_decimal_to_int(res_dec, &res_int);
+    
+    ck_assert_int_eq(res_int, res_origin);
+
+
+#test test_s21_add_zero_and_positive
+    int num1 = 0;
+    int num2 = 10;
+    int res_origin = 10;  // Ожидаемый результат
+    s21_decimal a = {0};
+    s21_decimal b = {0};
+    s21_from_int_to_decimal(num1, &a);
+    s21_from_int_to_decimal(num2, &b);
+    s21_decimal res_dec = {0};
+    
+    s21_add(a, b, &res_dec);
+    int res_int = 0;
+    s21_from_decimal_to_int(res_dec, &res_int);
+    
+    ck_assert_int_eq(res_int, res_origin);
+
+
+#test test_s21_add_zero_and_negative
+    int num1 = 0;
+    int num2 = -10;
+    int res_origin = -10;  // Ожидаемый результат
+    s21_decimal a = {0};
+    s21_decimal b = {0};
+    s21_from_int_to_decimal(num1, &a);
+    s21_from_int_to_decimal(num2, &b);
+    s21_decimal res_dec = {0};
+    
+    s21_add(a, b, &res_dec);
+    int res_int = 0;
+    s21_from_decimal_to_int(res_dec, &res_int);
+    
+    ck_assert_int_eq(res_int, res_origin);
+
+
+#test test_s21_add_err
+    int res_origin = 4;  // Ожидаемый результат
+    s21_decimal a = {0};
+    s21_decimal b = {0};
+
+    int res_int = s21_add(a, b, S21_NULL);
+
+    ck_assert_int_eq(res_int, res_origin);
+
+
+#test add_test_11
+  s21_decimal src1, src2;
+  float num1 = 7.25;
+  float num2 = 9.5;
+  float res_origin = 16.75;
+  s21_from_float_to_decimal(num1, &src1);
+  s21_from_float_to_decimal(num2, &src2);
+  s21_decimal res_dec = {0};
+  float res_float = 0.0;
+  s21_add(src1, src2, &res_dec);
+  s21_from_decimal_to_float(res_dec, &res_float);
+  ck_assert_float_eq(res_float, res_origin);
+
+#test add_test_23
+  s21_decimal dec1, dec2;
+  int tmp1 = 2147483647;
+  int tmp2 = -2147483647;
+  int res_s21 = 0;
+  int res = 0;
+  s21_decimal res1;
+  s21_from_int_to_decimal(tmp1, &dec1);
+  s21_from_int_to_decimal(tmp2, &dec2);
+  s21_add(dec1, dec2, &res1);
+  s21_from_decimal_to_int(res1, &res_s21);
+  ck_assert_int_eq(res_s21, res);
+
+
+#test test_add_24
+  s21_decimal dec_1 = {{0xfce3d492, 0x1c9f38ed, 0x3f3e82,
+                        0x800d0000}};  // -7645751349681.8887411618962
+  s21_decimal dec_2 = {{0xb89bd3dd, 0x6ec, 0x0, 0x40000}};  // 761377926.8573
+  s21_decimal result = {{0xA5C57292, 0x5E3577B1, 0x3F3CE5,
+                         0x800D0000}};  // -7644989971755.0314411618962
+  test_add(dec_1, dec_2, result);
+
+#test test_add_25
+  s21_decimal dec_1 = {
+      {0xb220229a, 0x2e84, 0x0, 0x80000000}};  // -51147459011226
+  s21_decimal dec_2 = {{0x0, 0x0, 0x0, 0x0}};  // 0
+  s21_decimal result = {
+      {0xb220229a, 0x2e84, 0x0, 0x80000000}};  // -51147459011226
+  test_add(dec_1, dec_2, result);
+
+
+#test test_add_26
+  s21_decimal dec_1 = {
+      {0xcc2a6cd4, 0x163da, 0x0, 0x80000000}};               // -391266356063444
+  s21_decimal dec_2 = {{0x6c9f21da, 0x1, 0x0, 0x80050000}};  // -61173.35514
+  s21_decimal result = {
+      {0xA8EE1E5A, 0x1EFDBBC9, 0x2, 0x80050000}};  // -391266356124617.35514
+  test_add(dec_1, dec_2, result);
+
+#test invalid_dec_s21_sub_1
+  s21_decimal dec_1 = {{0x1, 0x0, 0x0, 0x0}};
+  s21_decimal dec_2 = {{0x1, 0x0, 0x0, 0x0}};
+  int result_value = s21_sub(dec_1, dec_2, NULL);
+
+  ck_assert_int_eq(result_value, 4);
+
+#test sub_test_1
+  int num1 = -10;
+  int num2 = -10;
+  int dif_int = 0;
+  s21_decimal a = {0};
+  s21_decimal b = {0};
+  s21_from_int_to_decimal(num1, &a);
+  s21_from_int_to_decimal(num2, &b);
+  s21_decimal res_dec = {0};
+  int res_int = 0;
+  s21_sub(a, b, &res_dec);
+  s21_from_decimal_to_int(res_dec, &res_int);
+  ck_assert_int_eq(res_int, dif_int);
+
+
+#test sub_test_2
+  int num1 = 10;
+  int num2 = 20;
+  int dif_int = -10;
+  s21_decimal a = {0};
+  s21_decimal b = {0};
+  s21_from_int_to_decimal(num1, &a);
+  s21_from_int_to_decimal(num2, &b);
+  s21_decimal res_dec = {0};
+  int res_int = 0;
+  s21_sub(a, b, &res_dec);
+  s21_from_decimal_to_int(res_dec, &res_int);
+  ck_assert_int_eq(res_int, dif_int);
+
+
+#test sub_test_3
+  int num1 = -10;
+  int num2 = 20;
+  int dif_int = -30;
+  s21_decimal a = {0};
+  s21_decimal b = {0};
+  s21_from_int_to_decimal(num1, &a);
+  s21_from_int_to_decimal(num2, &b);
+  s21_decimal res_dec = {0};
+  int res_int = 0;
+  s21_sub(a, b, &res_dec);
+  s21_from_decimal_to_int(res_dec, &res_int);
+  ck_assert_int_eq(res_int, dif_int);
+
+#test sub_test_4
+  int num1 = 9403;
+  int num2 = 202;
+  int dif_int = 9201;
+  s21_decimal a = {0};
+  s21_decimal b = {0};
+  s21_from_int_to_decimal(num1, &a);
+  s21_from_int_to_decimal(num2, &b);
+  s21_decimal res_dec = {0};
+  int res_int = 0;
+  s21_sub(a, b, &res_dec);
+  s21_from_decimal_to_int(res_dec, &res_int);
+  ck_assert_int_eq(res_int, dif_int);
+
+
+#test sub_test_5
+  int num1 = 100;
+  int num2 = -200;
+  int dif_int = 300;
+  s21_decimal a = {0};
+  s21_decimal b = {0};
+  s21_from_int_to_decimal(num1, &a);
+  s21_from_int_to_decimal(num2, &b);
+  s21_decimal res_dec = {0};
+  int res_int = 0;
+  s21_sub(a, b, &res_dec);
+  s21_from_decimal_to_int(res_dec, &res_int);
+  ck_assert_int_eq(res_int, dif_int);
+
+#test s21_sub_int_24
+  s21_decimal dec1;
+  s21_decimal dec2;
+  int tmp1 = -2147483647;
+  int tmp2 = -2147483647;
+  int res_s21 = 0;
+  int res = 0;
+  s21_from_int_to_decimal(tmp1, &dec1);
+  s21_from_int_to_decimal(tmp2, &dec2);
+  s21_decimal res1;
+  s21_sub(dec1, dec2, &res1);
+  s21_from_decimal_to_int(res1, &res_s21);
+  ck_assert_int_eq(res_s21, res);
+
+
+#test s21_sub_int_26
+  s21_decimal dec1;
+  s21_decimal dec2;
+  int tmp1 = 214748347;
+  int tmp2 = -217483647;
+  int res_s21 = 0;
+  int res = 214748347 - -217483647;
+  s21_from_int_to_decimal(tmp1, &dec1);
+  s21_from_int_to_decimal(tmp2, &dec2);
+  s21_decimal res1;
+  s21_sub(dec1, dec2, &res1);
+  s21_from_decimal_to_int(res1, &res_s21);
+  ck_assert_int_eq(res_s21, res);
+
+
+#test s21_sub_inf_27
+  float tmp = pow(2, 31);
+  s21_decimal dec1 = {{4294967295, 4294967295, 4294967295, 0}};
+  s21_decimal dec2 = {{1, 0, 0, tmp}};
+  s21_decimal res1;
+  int ret_s21 = s21_sub(dec1, dec2, &res1);
+  ck_assert_int_eq(1, ret_s21);
+
+
+#test s21_sub_neg_inf_28
+  float tmp = pow(2, 31);
+  s21_decimal dec1 = {{4294967295, 4294967295, 4294967295, tmp}};
+  s21_decimal dec2 = {{1, 0, 0, 0}};
+  s21_decimal res1;
+  int ret_s21 = s21_sub(dec1, dec2, &res1);
+  ck_assert_int_eq(2, ret_s21);
+
+#test s21_sub_8
+  s21_decimal dec_1 = {{0x12ca7f, 0x0, 0x0, 0x80000000}};     // -1231487
+  s21_decimal dec_2 = {{0x4442, 0x0, 0x0, 0x80040000}};       // -1.7474
+  s21_decimal result = {{0xDE05BCAE, 0x2, 0x0, 0x80040000}};  // -1231485.2526
+  test_sub(dec_1, dec_2, result);
+
+#test s21_sub_9
+  s21_decimal dec_1 = {
+      {0xc29f06eb, 0x5d5, 0x0, 0x800b0000}};                  // -64.15651374827
+  s21_decimal dec_2 = {{0x252, 0x0, 0x0, 0x80000000}};        // -594
+  s21_decimal result = {{0x61474915, 0x3030, 0x0, 0xB0000}};  // 529.84348625173
+  test_sub(dec_1, dec_2, result);
+
+
+#test invalid_dec_test_mul_1
+  s21_decimal dec_1 = {{0x1, 0x0, 0x0, 0x0}};
+  s21_decimal dec_2 = {{0x1, 0x0, 0x0, 0x0}};
+  int result_value = s21_mul(dec_1, dec_2, NULL);
+  ck_assert_int_eq(result_value, 4);
+
+#test mul_test_1
+  int num1 = -10;
+  int num2 = -10;
+  int prod_int = 100;
+  s21_decimal a = {0};
+  s21_decimal b = {0};
+  s21_from_int_to_decimal(num1, &a);
+  s21_from_int_to_decimal(num2, &b);
+  s21_decimal res_dec = {0};
+  int res_int = 0;
+  s21_mul(a, b, &res_dec);
+  s21_from_decimal_to_int(res_dec, &res_int);
+  ck_assert_int_eq(res_int, prod_int);
+
+
+#test mul_test_2
+  int num1 = 10;
+  int num2 = 20;
+  int prod_int = 200;
+  s21_decimal a = {0};
+  s21_decimal b = {0};
+  s21_from_int_to_decimal(num1, &a);
+  s21_from_int_to_decimal(num2, &b);
+  s21_decimal res_dec = {0};
+  int res_int = 0;
+  s21_mul(a, b, &res_dec);
+  s21_from_decimal_to_int(res_dec, &res_int);
+  ck_assert_int_eq(res_int, prod_int);
+
+
+#test mul_test_3
+  int num1 = -10;
+  int num2 = 20;
+  int prod_int = -200;
+  s21_decimal a = {0};
+  s21_decimal b = {0};
+  s21_from_int_to_decimal(num1, &a);
+  s21_from_int_to_decimal(num2, &b);
+  s21_decimal res_dec = {0};
+  int res_int = 0;
+  s21_mul(a, b, &res_dec);
+  s21_from_decimal_to_int(res_dec, &res_int);
+  ck_assert_int_eq(res_int, prod_int);
+
+#test mul_test_7
+  float num1 = 9403.0e2;
+  int num2 = 202;
+  float res_origin = 189940600;
+  s21_decimal a = {0};
+  s21_decimal b = {0};
+  s21_from_float_to_decimal(num1, &a);
+  s21_from_int_to_decimal(num2, &b);
+  s21_decimal res_dec = {0};
+  float res_float = 0;
+  s21_mul(a, b, &res_dec);
+  s21_from_decimal_to_float(res_dec, &res_float);
+  ck_assert_float_eq(res_float, res_origin);
+
+#test test_mul_1
+  s21_decimal dec_1 = {{0xa, 0x0, 0x0, 0x10000}};        // 1.0
+  s21_decimal dec_2 = {{0x35a29a79, 0x2b8, 0x0, 0x0}};   // 2990197086841
+  s21_decimal result = {{0x35a29a79, 0x2b8, 0x0, 0x0}};  // 2990197086841.0
+  test_mul(dec_1, dec_2, result);
+
+
+#test test_mul_2
+  s21_decimal dec_1 = {{0x12, 0x0, 0x0, 0x80020000}};      // -0.18
+  s21_decimal dec_2 = {{0x6c8d86, 0x0, 0x0, 0x80000000}};  // -7114118
+  s21_decimal result = {{0x7A1F36C, 0x0, 0x0, 0x20000}};   // 1280541.24
+  test_mul(dec_1, dec_2, result);
+
+
+#test test_mul_3
+  s21_decimal dec_1 = {
+      {0xd6470294, 0x67c9b40a, 0x7b, 0x0}};    // 2276428227681137918612
+  s21_decimal dec_2 = {{0x5, 0x0, 0x0, 0x0}};  // 5
+  s21_decimal result = {
+      {0x2F630CE4, 0x6F08436, 0x269, 0x0}};  // 11382141138405689593060
+  test_mul(dec_1, dec_2, result);
+
+
+#test test_mul_4
+  s21_decimal dec_1 = {{0x1c6bec8, 0x0, 0x0, 0x80000000}};  // -29802184
+  s21_decimal dec_2 = {
+      {0xabad5278, 0x9432da5, 0x0, 0x120000}};  // 0.667427359354081912
+  s21_decimal result = {{0x36D7DC0, 0xC2B1439, 0x10740A,
+                         0x80120000}};  // -19890792.970104470292495808
+  test_mul(dec_1, dec_2, result);
+
+
+#test test_mul_5
+  s21_decimal dec_1 = {{0x63ad, 0x0, 0x0, 0x80000000}};  // -25517
+  s21_decimal dec_2 = {
+      {0xa73220f5, 0xf1ea8f2, 0x8, 0x80000000}};  // -148663446509687283957
+  s21_decimal result = {
+      {0x5F9F0491, 0x130E02A3, 0x3234B, 0x0}};  // 3793445164587690424730769
+  test_mul(dec_1, dec_2, result);
+
+
+#test test_mul_6
+  s21_decimal dec_1 = {{0x2, 0x0, 0x0, 0x80010000}};          // -0.2
+  s21_decimal dec_2 = {{0x23222082, 0x0, 0x0, 0x0}};          // 589439106
+  s21_decimal result = {{0x46444104, 0x0, 0x0, 0x80010000}};  // -117887821.2
+  test_mul(dec_1, dec_2, result);
+
+
+#test invalid_dec_test_div_1
+  s21_decimal dec_1 = {{0x1, 0x0, 0x0, 0x0}};
+  s21_decimal dec_2 = {{0x1, 0x0, 0x0, 0x0}};
+  int result_value = s21_div(dec_1, dec_2, NULL);
+  ck_assert_int_eq(result_value, 4);
+
+
+#test div_test_1
+  int num1 = 100;
+  int num2 = 50;
+  int res_origin = 2;
+  s21_decimal a = {0};
+  s21_decimal b = {0};
+  s21_from_int_to_decimal(num1, &a);
+  s21_from_int_to_decimal(num2, &b);
+  s21_decimal res_dec = {0};
+  int res_int = 0;
+  s21_div(a, b, &res_dec);
+  s21_from_decimal_to_int(res_dec, &res_int);
+  ck_assert_int_eq(res_int, res_origin);
+
+
+#test div_test_2
+  int num1 = -32768;
+  int num2 = 2;
+  int res_origin = -16384;
+  s21_decimal a = {0};
+  s21_decimal b = {0};
+  s21_from_int_to_decimal(num1, &a);
+  s21_from_int_to_decimal(num2, &b);
+  s21_decimal res_dec = {0};
+  int res_int = 0;
+  s21_div(a, b, &res_dec);
+  s21_from_decimal_to_int(res_dec, &res_int);
+  ck_assert_int_eq(res_int, res_origin);
+
+#test div_test_4
+  int num1 = 50;
+  int num2 = 9;
+  int res_origin = num1 / num2;
+  s21_decimal a = {0};
+  s21_decimal b = {0};
+  s21_from_int_to_decimal(num1, &a);
+  s21_from_int_to_decimal(num2, &b);
+  s21_decimal res_dec = {0};
+  int res_int = 0;
+  s21_div(a, b, &res_dec);
+  s21_from_decimal_to_int(res_dec, &res_int);
+  ck_assert_int_eq(res_int, res_origin);
+
+
+#test div_test_5
+  float num1 = 9403.0e2;
+  int num2 = 202;
+  float res_origin = num1 / num2;
+  s21_decimal a = {0};
+  s21_decimal b = {0};
+  s21_from_float_to_decimal(num1, &a);
+  s21_from_int_to_decimal(num2, &b);
+  s21_decimal res_dec = {0};
+  float res_float = 0;
+  s21_div(a, b, &res_dec);
+  s21_from_decimal_to_float(res_dec, &res_float);
+  ck_assert_int_eq(res_float, res_origin);
+
+
+#test div_test_6
+  float num1 = -9403.0e2;
+  float num2 = -2020.29;
+  float res_origin = num1 / num2;
+  s21_decimal a = {0};
+  s21_decimal b = {0};
+  s21_from_float_to_decimal(num1, &a);
+  s21_from_float_to_decimal(num2, &b);
+  s21_decimal res_dec = {0};
+  float res_float = 0;
+  s21_div(a, b, &res_dec);
+  s21_from_decimal_to_float(res_dec, &res_float);
+  ck_assert_int_eq(res_float, res_origin);
+
+
+#test div_test_8
+  float num1 = -9403.0e2;
+  float num2 = 2.28e17;
+  float res_origin = num1 / num2;
+  s21_decimal a = {0};
+  s21_decimal b = {0};
+  s21_from_float_to_decimal(num1, &a);
+  s21_from_float_to_decimal(num2, &b);
+  s21_decimal res_dec = {0};
+  float res_float = 0;
+  s21_div(a, b, &res_dec);
+  s21_from_decimal_to_float(res_dec, &res_float);
+  ck_assert_int_eq(res_float, res_origin);
+
+
+#test div_test_9
+  float num1 = -0.9;
+  float num2 = 30.323;
+  float res_origin = num1 / num2;
+  s21_decimal a = {0};
+  s21_decimal b = {0};
+  s21_from_float_to_decimal(num1, &a);
+  s21_from_float_to_decimal(num2, &b);
+  s21_decimal res_dec = {0};
+  float res_float = 0;
+  s21_div(a, b, &res_dec);
+  s21_from_decimal_to_float(res_dec, &res_float);
+  ck_assert_int_eq(res_float, res_origin);
+
+
+#test test_div_10
+  s21_decimal dec1 = {{100, 0, 0, 0}};
+  s21_decimal dec2 = {{99999, 0, 0, 0}};
+  float res_s21 = 0;
+  float res = 100.0 / 99999.0;
+  s21_decimal res1;
+  s21_div(dec1, dec2, &res1);
+  s21_from_decimal_to_float(res1, &res_s21);
+  ck_assert_float_eq_tol(res_s21, res, 6);
+
+#test test_div_1
+  s21_decimal dec_1 = {{0x28a6dee0, 0x11, 0x0, 0x70000}};  // 7369.6468704
+  s21_decimal dec_2 = {{0x4725a2, 0x0, 0x0, 0x70000}};     // 0.4662690
+  s21_decimal result = {{0x5DC2EF4C, 0x7D9A4309, 0x33120F6E,
+                         0x180000}};  // 15805.569039331373091498684236
+  test_div(dec_1, dec_2, result);
+
+
+#test test_div_22
+  s21_decimal dec_1 = {{0x563b23e3, 0x451c, 0x0, 0x0}};  // 75988008117219
+  s21_decimal dec_2 = {{0x5, 0x0, 0x0, 0x0}};            // 5
+  s21_decimal result = {
+      {0xAC7647C6, 0x8A38, 0x0, 0x10000}};  // 15197601623443.8
+  test_div(dec_1, dec_2, result);
+
+
+#test test_div_3
+  s21_decimal dec_1 = {{0x35ebb4, 0x0, 0x0, 0x80000000}};  // -3533748
+  s21_decimal dec_2 = {{0x983e6, 0x0, 0x0, 0x50000}};      // 6.23590
+  s21_decimal result = {{0x4111A3EB, 0x13F60947, 0xB71A83A7,
+                         0x80170000}};  // -566678.10580669991500825863147
+  test_div(dec_1, dec_2, result);
+
+
+#test test_div_5
+  s21_decimal dec_1 = {{0xd4213805, 0xd4139901, 0xacfb6,
+                        0x80000000}};  // -13070160647247917175879685
+  s21_decimal dec_2 = {
+      {0xc95ad3f4, 0x49d553de, 0x3b1dd, 0x0}};  // 4466718377002855671976948
+  s21_decimal result = {{0x96FA08D5, 0xF83ED3E9, 0x5E8C4F47,
+                         0x801C0000}};  // -2.9261214932511428250114328789
+  test_div(dec_1, dec_2, result);
+
+#test test_s21_div_division_by_zero
+    s21_decimal value_1 = {{10, 0, 0, 0}}; // 10
+    s21_decimal value_2 = {{0, 0, 0, 0}};  // 0
+    s21_decimal result = {{0}};
+    
+    int return_value = s21_div(value_1, value_2, &result);
+    ck_assert_int_eq(return_value, 3); // Ожидаем код ошибки 3 (деление на ноль)
+
+#test test_div_scale
+s21_decimal value_1, value_2, result;
+
+    s21_from_int_to_decimal(100, &value_1);
+    s21_set_decimal_scale(&value_1, 0);
+
+    s21_from_int_to_decimal(4, &value_2);
+    s21_set_decimal_scale(&value_2, 2);
+
+    int return_value = s21_div(value_1, value_2, &result);
+
+   ck_assert_int_eq(return_value, 0);
+
+    int res_int;
+    s21_from_decimal_to_int(result, &res_int);
+    ck_assert_int_eq(res_int, 2500); 
+
+    int result_scale = s21_get_decimal_scale(result);
+    ck_assert_int_eq(result_scale, 0); 
+
+#test test_s21_is_greater_or_equal_correct_values
+    s21_decimal value_1 = {{10, 0, 0, 0}}; // 10
+    s21_decimal value_2 = {{5, 0, 0, 0}};  // 5
+    int result = s21_is_greater_or_equal(value_1, value_2);
+    ck_assert_int_eq(result, 1); // 10 >= 5
+
+#test test_s21_is_greater_or_equal_correct_values2
+    s21_decimal value_1 = {{5, 0, 0, 0}}; // 5
+    s21_decimal value_2 = {{5, 0, 0, 0}}; // 5
+    int result = s21_is_greater_or_equal(value_1, value_2);
+    ck_assert_int_eq(result, 1); // 5 >= 5
+
+#test test_s21_is_greater_or_equal_correct_values3
+    s21_decimal value_1 = {{3, 0, 0, 0}}; // 3
+    s21_decimal value_2 = {{5, 0, 0, 0}}; // 5
+    int result = s21_is_greater_or_equal(value_1, value_2);
+    ck_assert_int_eq(result, 0); // 3 < 5
+
+#test test_s21_is_less_or_equal_correct_values
+    s21_decimal value_1 = {{5, 0, 0, 0}};  // 5
+    s21_decimal value_2 = {{10, 0, 0, 0}}; // 10
+    int result = s21_is_less_or_equal(value_1, value_2);
+    ck_assert_int_eq(result, 1); // 5 <= 10
+
+#test test_s21_is_less_or_equal_correct_values2
+    s21_decimal value_1 = {{10, 0, 0, 0}}; // 10
+    s21_decimal value_2 = {{10, 0, 0, 0}}; // 10
+    int result = s21_is_less_or_equal(value_1, value_2);
+    ck_assert_int_eq(result, 1); // 10 <= 10
+
+#test test_s21_is_less_or_equal_correct_values3
+    s21_decimal value_1 = {{15, 0, 0, 0}}; // 15
+    s21_decimal value_2 = {{10, 0, 0, 0}}; // 10
+    int result = s21_is_less_or_equal(value_1, value_2);
+    ck_assert_int_eq(result, 0); // 15 > 10
+
+#test test_s21_is_not_equal_correct_values
+    s21_decimal value_1 = {{5, 0, 0, 0}};  // 5
+    s21_decimal value_2 = {{10, 0, 0, 0}}; // 10
+    int result = s21_is_not_equal(value_1, value_2);
+    ck_assert_int_eq(result, 1); // 5 != 10
+
+#test test_s21_is_not_equal_correct_values2
+    s21_decimal value_1 = {{10, 0, 0, 0}}; // 10
+    s21_decimal value_2 = {{10, 0, 0, 0}}; // 10
+    int result = s21_is_not_equal(value_1, value_2);
+    ck_assert_int_eq(result, 0); // 10 == 10
+
+#test test_s21_is_not_equal_correct_values3
+    s21_decimal value_1 = {{15, 0, 0, 0}}; // 15
+    s21_decimal value_2 = {{10, 0, 0, 0}}; // 10
+    int result = s21_is_not_equal(value_1, value_2);
+    ck_assert_int_eq(result, 1); // 15 != 10
+
+#test test_s21_from_decimal_to_float_error_case
+    float result;
+    s21_decimal value = {{0, 0, 0, 1}}; // Пример некорректного значения
+    int error = s21_from_decimal_to_float(value, &result);
+    ck_assert_int_eq(error, 1); // Должно вернуть 1
+
+    error = s21_from_decimal_to_float(value, NULL);
+    ck_assert_int_eq(error, 1); // Должно вернуть 1
+
+#test test_s21_from_decimal_to_float_zero_case
+
+    float result;
+
+    s21_decimal value = {{0, 0, 0, 0}}; // 0
+    int error = s21_from_decimal_to_float(value, &result);
+    ck_assert_int_eq(error, 0); // Должно вернуть 0 (без ошибок)
+    ck_assert_float_eq(result, 0.0f); // Должно быть равно 0.0
+    
+#test test_s21_from_decimal_to_float_zero_case2
+ float result;
+    s21_decimal value = {{0.5, 0x00000000, 0x00000000, 0x80000000}}; // Знак установлен, значение 1.5
+    int error = s21_from_decimal_to_float(value, &result);
+    
+    ck_assert_int_eq(error, 0); // Должно вернуть 0 (без ошибок)
+
+#test test_s21_from_decimal_to_int_correct_value
+    int result;
+    s21_decimal value = {{0, 0, 0, 1}}; // -0
+    int error = s21_from_decimal_to_int(value, &result);
+    ck_assert_int_eq(error, 1); // Должно вернуть 1 
+
+#test test_s21_from_float_to_decimal_zero
+    s21_decimal result;
+    int error = s21_from_float_to_decimal(0.0f, &result);
+    ck_assert_int_eq(error, 0); // Должно вернуть 0 (без ошибок)
+    ck_assert_int_eq(result.bits[0], 0); // Значение должно быть 0
+    ck_assert_int_eq(result.bits[1], 0);
+    ck_assert_int_eq(result.bits[2], 0);
+    ck_assert_int_eq(result.bits[3], 0); // Знак и масштаб должны быть установлены на 0
+
+#test test_s21_from_float_to_decimal_positive
+    s21_decimal result;
+    int error = s21_from_float_to_decimal(123.456f, &result);
+    ck_assert_int_eq(error, 0); // Должно вернуть 0 (без ошибок)
+    ck_assert_int_eq(result.bits[0], 1234560); // Проверяем правильность значения
+    ck_assert_int_eq(result.bits[3], 262144); // Масштаб должен быть 6
+    ck_assert_int_eq(s21_get_decimal_sign(result), 0); // Знак должен быть положительным
+
+#test test_s21_from_float_to_decimal_negative
+    s21_decimal result;
+    int error = s21_from_float_to_decimal(-123.456f, &result);
+    ck_assert_int_eq(error, 0); // Должно вернуть 0 (без ошибок)
+    ck_assert_int_eq(result.bits[0], 1234560); // Проверяем правильность значения
+    ck_assert_int_eq(result.bits[3], 2147745792); // Масштаб должен быть 6
+    ck_assert_int_eq(s21_get_decimal_sign(result), 1); // Знак должен быть отрицательным
+
+#test test_s21_from_float_to_decimal_nan
+    int error = s21_from_float_to_decimal(21, S21_NULL);
+    ck_assert_int_eq(error, 1); // Должно вернуть 1 (ошибка)
+
+#test test_s21_from_float_to_decimal_too_large
+    s21_decimal result;
+    int error = s21_from_float_to_decimal(1e40, &result);
+    ck_assert_int_eq(error, 1); // Должно вернуть 1 (ошибка)
+
+
+#test test_s21_from_float_to_decimal_too_small
+    s21_decimal result;
+    int error = s21_from_float_to_decimal(1e-30, &result);
+    ck_assert_int_eq(error, 1); // Должно вернуть 1 (ошибка)
+
+#test test_s21_floor_positive_integer
+    s21_decimal value = {{123456, 0, 0, 0}}; // 123456.0
+    s21_decimal result;
+    int error = s21_floor(value, &result);
+    ck_assert_int_eq(error, 0); // Должно вернуть 0 (успех)
+    ck_assert_int_eq(result.bits[0], 123456); // Ожидается 123456
+
+
+#test test_s21_floor_negative_integer
+   s21_decimal value = {{123456, 0, 0, 0}}; // 123456.0
+    s21_decimal result;
+    value.bits[3] = 0x80000000; // Установка знака
+    int error = s21_floor(value, &result);
+    ck_assert_int_eq(error, 0); // Должно вернуть 0 (успех)
+    ck_assert_int_eq(result.bits[0], 123456); // Ожидается -123456
+
+
+#test test_s21_floor_positive_float
+    s21_decimal dst = {{0}};
+float input_value = 123456.789f; // Исходное значение
+    s21_from_float_to_decimal(input_value, &dst); // Преобразование в s21_decimal
+    s21_decimal result;
+    int error = s21_floor(dst, &result);
+    ck_assert_int_eq(error, 0); // Должно вернуть 0 (успех)
+    ck_assert_int_eq(result.bits[0], 123456); // Ожидается 123456
+
+
+#test test_s21_floor_negative_float
+s21_decimal dst = {{0}};
+float input_value = -123456.789f; // Исходное значение
+    s21_from_float_to_decimal(input_value, &dst); // Преобразование в s21_decimal
+    s21_decimal result;
+    int error = s21_floor(dst, &result);
+    ck_assert_int_eq(error, 0); // Должно вернуть 0 (успех)
+    ck_assert_int_eq(result.bits[0], 123457); // Ожидается -123457
+
+#test test_s21_floor_zero
+    s21_decimal value = {{0, 0, 0, 0}}; // 0.0
+    s21_decimal result;
+    int error = s21_floor(value, &result);
+    ck_assert_int_eq(error, 0); // Должно вернуть 0 (успех)
+    ck_assert_int_eq(result.bits[0], 0); // Ожидается 0
+
+
+#test test_s21_floor_negative_zero
+    s21_decimal value = {{0, 0, 0, 0}}; // -0.0
+    value.bits[3] = 0x80000000; // Установка знака
+    s21_decimal result;
+    int error = s21_floor(value, &result);
+    ck_assert_int_eq(error, 0); // Должно вернуть 0 (успех)
+    ck_assert_int_eq(result.bits[0], 0); // Ожидается -0
+
+
+#test test_s21_floor_nan
+    s21_decimal value = {{0, 0, 0, 0}}; // Используем 0 как заглушку
+    value.bits[3] = 0x40000000; // Установка NaN
+    s21_decimal result;
+    int error = s21_floor(value, &result);
+    ck_assert_int_eq(error, 1); // Должно вернуть 1 (ошибка)
+
+#test test_s21_floor_positive_infinity
+    s21_decimal value = {{0, 0, 0, 0}}; // Используем 0 как заглушку
+    value.bits[3] = 0x7FFFFFFF; // Установка положительной бесконечности
+    s21_decimal result;
+    int error = s21_floor(value, &result);
+    ck_assert_int_eq(error, 1); // Должно вернуть 1 (ошибка)
+
+
+#test test_s21_floor_negative_infinity
+    s21_decimal value = {{0, 0, 0, 0}}; // Используем 0 как заглушку
+    value.bits[3] = 0xFFFFFFFF; // Установка отрицательной бесконечности
+    s21_decimal result;
+    int error = s21_floor(value, &result);
+    ck_assert_int_eq(error, 1); // Должно вернуть 1 (ошибка)
+
+#test test_s21_negate_positive
+    s21_decimal value = {{0, 0, 0, 0}}; // 0.0
+    s21_decimal result;
+    s21_from_float_to_decimal(5.75, &value); // 5.75
+    int error = s21_negate(value, &result);
+    ck_assert_int_eq(error, 0); // Должно вернуть 0 (успех)
+    ck_assert_int_eq(s21_get_decimal_sign(result), 1); // Ожидается отрицательное значение
+
+
+#test test_s21_negate_negative
+    s21_decimal value = {{0, 0, 0, 0}}; // 0.0
+    s21_from_float_to_decimal(-3.14, &value); // -3.14
+    s21_decimal result;
+    int error = s21_negate(value, &result);
+    ck_assert_int_eq(error, 0); // Должно вернуть 0 (успех)
+    ck_assert_int_eq(s21_get_decimal_sign(result), 0); // Ожидается положительное значение
+
+
+#test test_s21_negate_zero
+    s21_decimal value = {{0, 0, 0, 0}}; // 0.0
+    s21_decimal result;
+    int error = s21_negate(value, &result);
+    ck_assert_int_eq(error, 0); // Должно вернуть 0 (успех)
+    ck_assert_int_eq(s21_get_decimal_sign(result), 0); // Ожидается положительный ноль
+
+
+#test test_s21_negate_invalid
+    s21_decimal value = {{1, 0,0 , 1}}; // Некорректное значение
+    s21_decimal result;
+    int error = s21_negate(value, &result);
+    ck_assert_int_eq(error, 1); // Ожидаем ошибку
+
+
+#test test_s21_negate_null_pointer
+    s21_decimal value = {{1, 0, 0, 0}}; // 1.0
+    int error = s21_negate(value, S21_NULL);
+    ck_assert_int_eq(error, 1); // Ожидаем ошибку
+
+
+#test test_s21_round_positive
+    s21_decimal value = {{0, 0, 0, 0}}; // 0.0
+    s21_from_float_to_decimal(3.6, &value); // 3.6
+    s21_decimal result;
+    int error = s21_round(value, &result);
+    ck_assert_int_eq(error, 0); // Должно вернуть 0 (успех)
+    ck_assert_int_eq(result.bits[0], 4); // Ожидается 4
+
+
+#test test_s21_round_negative
+    s21_decimal value = {{0, 0, 0, 0}}; // 0.0
+    s21_from_float_to_decimal(-2.3, &value); // -2.3
+    s21_decimal result;
+    int error = s21_round(value, &result);
+    ck_assert_int_eq(error, 0); // Должно вернуть 0 (успех)
+    ck_assert_int_eq(result.bits[0], 2); // Ожидается 2
+    ck_assert_int_eq(s21_get_decimal_sign(result), 1); // Ожидается, что знак отрицательный
+
+
+#test test_s21_round_half_up
+    s21_decimal value = {{0, 0, 0, 0}}; // 0.0
+    s21_from_float_to_decimal(1.5, &value); // 1.5
+    s21_decimal result;
+    int error = s21_round(value, &result);
+    ck_assert_int_eq(error, 0); // Должно вернуть 0 (успех)
+    ck_assert_int_eq(result.bits[0], 2); // Ожидается 2
+
+
+#test test_s21_round_half_down
+    s21_decimal value = {{0, 0, 0, 0}}; // 0.0
+    s21_from_float_to_decimal(2.5, &value); // 2.5
+    s21_decimal result;
+    int error = s21_round(value, &result);
+    ck_assert_int_eq(error, 0); // Должно вернуть 0 (успех)
+    ck_assert_int_eq(result.bits[0], 2); // Ожидается 2
+
+
+#test test_s21_round_zero
+    s21_decimal value = {{0, 0, 0, 0}}; // 0.0
+    s21_decimal result;
+    int error = s21_round(value, &result);
+    ck_assert_int_eq(error, 0); // Должно вернуть 0 (успех)
+    ck_assert_int_eq(result.bits[0], 0); // Ожидается 0
+
+
+#test test_s21_round_large_number
+    s21_decimal value = {{0, 0, 0, 0}}; // 0.0
+    s21_from_float_to_decimal(123456.7, &value); // 123456.7
+    s21_decimal result;
+    int error = s21_round(value, &result);
+    ck_assert_int_eq(error, 0); // Должно вернуть 0 (успех)
+    ck_assert_int_eq(result.bits[0], 123457); // Ожидается 123457
+
+
+#test test_s21_round_invalid
+    s21_decimal value = {{1, 0, 0, 1}}; // Некорректное значение
+    s21_decimal result;
+    int error = s21_round(value, &result);
+    ck_assert_int_eq(error, 1); // Ожидаем ошибку
+
+#test test_s21_round_null_pointer
+    s21_decimal value = {{1, 0, 0, 0}}; // 1.0
+    int error = s21_round(value, S21_NULL);
+    ck_assert_int_eq(error, 1); // Ожидаем ошибку
